@@ -1,0 +1,158 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d0b">
+  <meta name="description" content="Le parcours et les compétences de {{ profile.name }} : création graphique, communication audiovisuelle et montage vidéo.">
+  <title>{{ profile.name }} — {{ profile.title }}</title>
+  <link rel="icon" href="{% static 'curriculum/images/logo-bdr.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'curriculum/css/site.css' %}">
+  <script src="{% static 'curriculum/js/site.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#accueil" aria-label="BDR — accueil">
+        <img src="{% static 'curriculum/images/logo-bdr.svg' %}" alt="" width="44" height="44">
+        <span>BDR<span class="brand-dot">.</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Ouvrir la navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-nav" aria-label="Navigation principale">
+        <a href="#parcours">Parcours</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#outils">Outils</a>
+        <a class="header-contact" href="#contact">Me contacter <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero page-wrap" id="accueil" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="status-dot"></span> Portfolio · Curriculum vitae</p>
+        <h1 id="hero-title">Donner forme<br>aux <span>idées.</span></h1>
+        <p class="hero-name">{{ profile.name }}</p>
+        <p class="hero-role">{{ profile.title }}</p>
+        <p class="hero-bio">{{ profile.bio }}</p>
+        <a class="button-link" href="#parcours">Découvrir mon parcours <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-visual">
+        <div class="portrait-frame">
+          <img class="portrait" src="{% static 'curriculum/images/portrait.jpg' %}" alt="Portrait professionnel de {{ profile.name }}" width="768" height="1024">
+          <div class="portrait-caption"><span>Créativité</span><span>Précision</span></div>
+        </div>
+        <div class="experience-stamp" aria-label="10 années d'expérience professionnelle">
+          <strong>10</strong>
+          <span>années<br>d’expérience</span>
+        </div>
+        <span class="hero-orbit" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="experience-section section-wrap" id="parcours" aria-labelledby="experience-title">
+      <div class="section-heading">
+        <p class="section-index">Le chemin parcouru</p>
+        <h2 id="experience-title">Expériences<br>professionnelles<span class="brand-dot">.</span></h2>
+      </div>
+      <div class="timeline">
+        {% for experience in experiences %}
+          <article class="experience-entry">
+            <div class="experience-date">
+              <span>{{ experience.start_date|date:"d/m/Y" }}</span>
+              <span class="date-line" aria-hidden="true"></span>
+              <span>{{ experience.end_date|date:"d/m/Y" }}</span>
+            </div>
+            <div class="experience-details">
+              <div class="experience-title-row">
+                <div>
+                  <h3>{{ experience.company }}</h3>
+                  <p class="experience-position">{{ experience.position }}</p>
+                </div>
+                {% if experience.duration_note %}<span class="duration">{{ experience.duration_note }}</span>{% endif %}
+              </div>
+              <ul>
+                {% for responsibility in experience.responsibilities %}
+                  <li>{{ responsibility }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </article>
+        {% empty %}
+          <p>Les expériences professionnelles seront bientôt disponibles.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="expertise-section section-wrap" id="expertise" aria-labelledby="expertise-title">
+      <div class="expertise-intro">
+        <p class="section-index">Savoir-faire</p>
+        <h2 id="expertise-title">Du premier<br>trait au <span>dernier plan.</span></h2>
+        <p>Des idées bien pensées, des images bien travaillées et des histoires qui restent.</p>
+        <img class="artwork-image" src="{% static 'curriculum/images/graphic-work.jpg' %}" alt="Création graphique fournie par Romaric" width="768" height="768" loading="lazy">
+        <span class="artwork-caption">Création graphique & direction visuelle</span>
+      </div>
+      <div class="expertise-list">
+        {% for competency in competencies %}
+          <div class="expertise-item"><span aria-hidden="true">✳</span><h3>{{ competency.name }}</h3></div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="tools-section section-wrap" id="outils" aria-labelledby="tools-title">
+      <div class="section-heading">
+        <p class="section-index">À portée de main</p>
+        <h2 id="tools-title">Mes outils de création<span class="brand-dot">.</span></h2>
+      </div>
+      <div class="software-list" aria-label="Logiciels et technologies">
+        {% for item in software %}
+          <span class="software-chip">{{ item.name }}</span>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="qualities-section section-wrap" aria-label="Atouts et langues">
+      <div class="qualities-column">
+        <p class="section-index">La manière de travailler</p>
+        <h2>Mes atouts<span class="brand-dot">.</span></h2>
+        <ul class="qualities-list">
+          {% for strength in strengths %}<li>{{ strength.name }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div class="qualities-column languages-column">
+        <p class="section-index">À l’aise pour échanger</p>
+        <h2>Langues<span class="brand-dot">.</span></h2>
+        <ul class="language-list">
+          {% for language in languages %}
+            <li><span>{{ language.name }}</span><span>{{ language.proficiency }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
+      <p class="section-index">Une idée à concrétiser ?</p>
+      <h2 id="contact-title">Faisons quelque<br><span>chose de beau.</span></h2>
+      <a class="contact-email" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+      <span aria-hidden="true">—</span>
+      <a class="contact-email" href="mailto:{{ profile.email_secondary }}">{{ profile.email_secondary }}</a>
+      <div class="contact-phones">
+        <a href="tel:+2250758416252">{{ profile.phone_primary }}</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#accueil">
+      <img src="{% static 'curriculum/images/logo-bdr.svg' %}" alt="" width="38" height="38">
+      <span>{{ profile.footer_signature }}<span class="brand-dot">.</span></span>
+    </a>
+    <p>Graphisme · Audiovisuel · Digital</p>
+    <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+  </footer>
+</body>
+</html>
